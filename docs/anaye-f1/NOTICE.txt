@@ -1,0 +1,106 @@
+Anaye F1 is a renamed copy of PitLens (https://github.com/stevefcmsky-commits/PitLens).
+Original license and credits follow. Keep this file when you share the site.
+
+MIT License
+
+Copyright (c) 2026 PitLens contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+# PitLens · 素材与数据
+
+## 车手和声音
+
+车手名单和号码来自各站 OpenF1 记录。新增车号在展示贴图上按原有位置近似绘制。座舱与悬架的可拆层沿用下列展示模型的几何，分组、拆解距离与顺序为本项目制作。
+
+历史电台录音由 www.formula1.com 提供，在线直连完整原声，未打包音频。开场选用 [2021 摩纳哥站 · 瓦尔特里·博塔斯](https://livetiming.formula1.com/static/2021/2021-05-23_Monaco_Grand_Prix/2021-05-23_Race/TeamRadio/VALBOT01_77_20210523_144118.mp3)，常规进站和遥测页点播选用 [2020 阿布扎比站 · 丹尼尔·里卡多](https://livetiming.formula1.com/static/2020/2020-12-13_Abu_Dhabi_Grand_Prix/2020-12-13_Race/TeamRadio/DANRIC01_3_20201213_142339.mp3)。检索参考 [MikCil 车队电台索引](https://huggingface.co/datasets/MikCil/f1-team-radio)。录音权利归原权利人，详见 [F1 使用说明](https://www.formula1.com/en/information/guidelines.4EOKE9RRqevL4niTK9kWyt)。
+
+驾驶音效 `assets/drive.wav` 由下列录音片段加工混合。用 `tools/drive-samples.py` 校正经过麦克风时的音调变化，滤波、调整响度、重采样和交叉淡化，再由 Web Audio 根据转速、负载及轮胎滑移变调和混音。该声音设计不代表特定赛季或车队的真实车载录音。
+
+- [Formula F1 Racing.wav](https://freesound.org/people/monkeyman535/sounds/400130/) · monkeyman535 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Car Revving (Engine and Exhaust Mix)](https://freesound.org/people/EvanBoyerman/sounds/755999/) · EvanBoyerman · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [R03-19-Old Auto Tire Skid.wav](https://freesound.org/people/craigsmith/sounds/481668/) · craigsmith · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+风洞、轮枪和换挡机械声由 Web Audio 合成。整车装配还使用了为本项目生成、剪辑的机械音效 `assets/assembly.wav`，与真实车队的电台录音分开。
+
+## 展厅模型
+
+PitLens 参考 [Alpine A526 图集](https://www.formula1.com/en/latest/article/gallery-see-all-the-angles-of-alpines-2026-f1-car.29Ovl5O6FJcTNQgwE4Fuwx)、[F1 技术解析](https://www.formula1.com/en/latest/article/the-fascinating-tech-secrets-of-the-2026-regulations-revealed-by-ferrari-and.3cMuqQXJ7RTqHvGkyV1H8t.3cMuqQXJ7RTqHvGkyV1H8t)、[Haas VF-26 车队资料](https://www.haasf1team.com/season/machine/vf-26)和[哈斯技术分析](https://www.gpblog.com/en/tech/f1-tech-inside-the-technical-solutions-shaping-the-new-haas-vf-26)独立绘制这两辆车。侧面轮廓、公开技术特征用于定位，未公开的截面与内部尺度为近似值。轮胎、管件、紧固件、座椅和操控件使用通用建模工具。方向盘的按钮与屏幕为示意。
+
+中冷器方案参考 [Craig Scarborough 的巴林测试分析](https://motorsport.tech/formula-1/f1-testing-tech-top-5-craig-scarborough-on-the-best-2026-innovations-from-bahrain)及 [Nicolas Carpentiers 的实车照片分析](https://f1i.autojournal.fr/magazine/magazine-features/decryptage-magazine-features/images-exclusives-les-secrets-techniques-des-f1-2026-reveles/)。梅赛德斯的具体安装位置是技术作者的推断。未将同一动力单元供应商等同于同一冷却方案。[变速箱供应情况](https://www.raceteq.com/articles/2026/07/decoding-gear-ratios-and-what-mclarens-f1-gear-choice-reveals)与 [OpenF1](https://openf1.org/docs/) 的转速及车速数据用于解释相近挡位关系。
+
+以下模型来自 Sketchfab，使用 [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。对应的作者、原模型和链接如下。
+
+- [2026 Ferrari SF-26](https://sketchfab.com/3d-models/2026-ferrari-sf-26-e5ca6cecdc42449283f4bed27360f2a7) · Dave Love SketchFab
+- [2026 McLaren MCL40](https://sketchfab.com/3d-models/2026-mclaren-mcl40-96214ad5624f42a0861f77008f8d29e7) · Dave Love SketchFab
+- [2026 Mercedes W17](https://sketchfab.com/3d-models/2026-mercedes-w17-b806f1e70aa343219e7158169549b97b) · Dave Love SketchFab
+- [2026 Redbull RB22](https://sketchfab.com/3d-models/2026-redbull-rb22-0a3d24a58e0549d591a5a48c22eec383) · Dave Love SketchFab
+- [2026 Aston Martin AMR26](https://sketchfab.com/3d-models/2026-aston-martin-amr26-a50d1c7bc086455c9412470d93fc3fc7) · Dave Love SketchFab
+- [2026 Williams FW48](https://sketchfab.com/3d-models/2026-williams-fw48-4efa51e6d64a4192a83418f1b715c671) · Dave Love SketchFab
+- [Racing Bulls 2026  Arvid Limbland](https://sketchfab.com/3d-models/racing-bulls-2026-arvid-limbland-303e8dc1b861449988c5d7fc0831de79) · ktototam9
+- [2026 Audi R26](https://sketchfab.com/3d-models/2026-audi-r26-32bf228264b047669b100b0f1b8769ac) · Dave Love SketchFab
+- [2026 Cadillac MAC-26](https://sketchfab.com/3d-models/2026-cadillac-mac-26-95bcd37aa7c649779efc33b90b6c023e) · Dave Love SketchFab
+
+FW48 选用 23 号赛车的巴林测试外观作为参考。[威廉姆斯车队](https://www.williamsf1.com/articles/b3f51d5c-4baa-499e-a2bd-a88e24c9c371/report-bahrain-testing-w2-d1)、[阿尔本图集](https://www.alexalbon.com/articles/148f8da5-6bca-468e-acf8-b0d8e99d2b42/gallery-albono-takes-to-the-track-for-test-2)和[测试侧照](https://www.crash.net/f1/live/1044206/live-updates-f1-2026-bahrain-pre-season-testing-day-2)用于校对车鼻、进气口、侧箱、发动机罩、轮圈和涂装。基于原有社区网格调整外形，自制进气口上唇、背鳍、支架和排气尾段。图形和赞助标识为近似重绘，照片未打包。底板、座舱和后悬架保留部分威廉姆斯原展车形状。
+
+模型经过统一坐标、按轮胎位置校正离地间隙、按 [FIA C2.3.3](https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_16_-_2026-02-27.pdf#page=12) 限制展示轴距、拆分、补充轮辋或导流片、材质与贴图调整、环境遮蔽烘焙和网格压缩。部分翼面及内部机构为项目制作的运动示意。Alpine、Williams、Haas 参考[各队侧箱对照](https://www.planetf1.com/features/audi-f1-red-bull-rb22-f1-2026-sidepod-design)调整侧箱表面，重新绘制参考涂装。参考[威廉姆斯和哈斯车身分析](https://motorsport.tech/formula-1/f1-team-tech-previews-2026)、[阿尔派季前测试照](https://www.formula1.com/en/latest/article/colapinto-concedes-alpine-performance-is-tricky-to-tell-despite-very-helpful.234V15Ry9tQfN2H8Gszawb)及[小红牛进气口特写](https://www.auto-motor-und-sport.de/formel-1/racing-bulls-vcarb03-rollout-imola-airbox/)分别调整外形。小红牛和阿尔派增加了项目自制的头枕、六点式安全带和锁扣示意。几何、字体和图标会与实车存在差异。品牌、车队及赞助商标识归其权利人，素材署名不代表官方合作或背书。
+
+环境照明来自 Sergej Majboroda 的 [Studio Small 09](https://polyhaven.com/a/studio_small_09)（Poly Haven，CC0），使用了缩小的 HDR 版本和程序生成的条形灯。
+
+## 资料
+
+- [FIA 文件目录](https://www.fia.com/documents/championships/fia-formula-one-world-championship-14) 中的 Car Presentation Submissions。每条升级记录提供相应的 PDF 页码。申报表用于确认车队申报的改动与目的，无法证明整场比赛都使用该部件。
+- [OpenF1](https://openf1.org/) 的 [2026 排位赛数据](https://api.openf1.org/v1/sessions?year=2026&session_name=Qualifying)。按车手抽取一圈完整样本，按时间对齐车速、油门、制动信号、挡位和转速。回放中显示的制动信号不表示液压压力。
+- 双语技术解读、演示几何、估算转速和流场属于本项目的整理和建模，具体出处见界面里的技术说明和原文链接。
+
+## 软件和字体
+
+Three.js、Meshoptimizer 解码器、fflate、PeerJS、qrcode、Lucide，以及经 Fontsource 加载的 Barlow、Barlow Condensed、IBM Plex Mono 和 Orbitron。开源许可随页面内嵌，在信息面板中可查看。构建依赖见源码包的 package.json 与 pnpm-lock.yaml。
+## 前悬架和冷却系统
+
+前悬架参考 [PlanetF1 各队布局](https://www.planetf1.com/f1-tech/push-rod-vs-pull-rod-how-f1-teams-are-shaping-2026-suspension-strategies)、[FW48 实车分析](https://www.auto-motor-und-sport.de/formel-1/williams-fw48-technik-details-infos/)和 [Craig Scarborough 的车队分析](https://motorsport.tech/formula-1/f1-team-tech-previews-2026)。车身侧支点采自各车的展示网格，内部摇臂、扭杆、减振器和转向机构为按这些支点构建的近似结构。对比中的高度为模型坐标。
+
+[F1i 拆罩照片](https://f1i.autojournal.fr/magazine/magazine-features/decryptage-magazine-features/images-exclusives-les-secrets-techniques-des-f1-2026-reveles/)用于定位 AMR26 转向机构、A526 气门回位系统储氮瓶及 MCL40 中央散热器。[R26 侧箱分析](https://www.planetf1.com/features/audi-r26-sidepods-f1-2026-bahrain-tech-analysis)用于校对巴林版入口。站内逐车实拍链接见「关于赛车实验室」。照片版权归原作者，未随模型分发。
+
+
+## 展示姿态与轮组复核
+
+11 辆车的干胎外径采用[梅赛德斯车队公布的 2026 规格](https://www.mercedesamgf1.com/news/what-are-the-tyre-options-for-the-2026-japanese-gp)，前轮 705 mm，后轮 710 mm。A526 和 VF-26 的轮圈外唇、装胎宽度及轮圈参考宽度依照 [FIA 技术规则 C10.7.2](https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf#page=113) 绘制。其他九辆保留来源网格的轮圈造型。底板展示高度、轮距、车身截面和空气动力部件运动参数均为估计，未作合规认证。
+
+A526 方向盘参考[阿尔派官方展示车近照](https://www.alpinef1.com/news/what-goes-into-making-a-formula-one-show-car-memento)。VF-26 参考[Philippe Nanchino 拍摄的奥康巴林测试方向盘](https://www.gettyimages.co.nz/detail/news-photo/steering-wheel-of-esteban-ocon-tgr-haas-f1-team-haas-vf-26-news-photo/2261639191)。展示车可能与参赛车不同，照片中看不到的背面拨片、下方旋钮及屏幕数值仅作示意。两车的进气隔板参考测试照片与模型入口，导风道和散热芯按各自车身空间拟合，未使用车队内部图纸。
+
+车身以季前公开外形为基准。按 [Haas 车队的 VF-26 发布资料](https://www.haasf1team.com/news/tgr-haas-f1-team-reveals-vf-26-design-livery)和 [A526 季前测试照片](https://www.formula1.com/en/latest/article/colapinto-concedes-alpine-performance-is-tricky-to-tell-despite-very-helpful.234V15Ry9tQfN2H8Gszawb)分别调整进气口、发动机罩、侧箱线条和贴花。车号跟随车手切换。风洞按两辆展示模型各自的弯道及直道姿态计算，结果仅供观察趋势。
+
+VF-26 进气口、翼面与散热百叶参考[发布图集](https://me.motorsport.com/f1/galleries/haas-launch-in-photos/11268/)。A526 的前缘附近转轴和后缘下压动作参考 [Motorsport 季前测试报道](https://www.motorsport.com/f1/news/why-alpine-is-nervous-about-its-unique-2026-f1-rear-wing-setup/10797363/)。不同分站及测试日期的外观会变化。
+
+FW48 进气口、背鳍与侧箱参考[威廉姆斯巴林测试照片](https://www.williamsf1.com/articles/b3f51d5c-4baa-499e-a2bd-a88e24c9c371/report-bahrain-testing-w2-d1)。MCL40 鼻锥、侧箱与引擎盖参考[迈凯伦巴林测试照片](https://www.mclaren.com/racing/formula-1/2026/bahrain-pre-season-testing-1-day-2/)。两车以照片估计曲面与相对位置，测试日配置可能与其他分站不同。内部隔板、导管走向和隐藏结构为示意。风洞声音采用浏览器合成。
+
+## V6 进气与直喷
+
+[本田 RA626H 官方图片](https://global.honda/en/newsroom/news/2026/c260120aeng/image_download.html)用于核对外部双入口和侧面加强筋。RB22 的前部回弯、W17 的上弯入口和 MAC-26 的顶部管线参考上文拆罩照片。供应商的进气室、气门室盖分成五种教学造型。照片没有提供铸件图纸，连接尺寸与气门室盖纹路为近似表达。其余客户车没有套用厂队的中冷器。缸内机构和排气汇合路径仍为共同的原理示意。
+
+[FIA 技术规则第 21 版 C5.9.1–2](https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_21_-_2026-10-19.pdf#page=72)规定供油表压不超过 350 bar，每缸最多配一个喷油器。两列油轨、喷油器角度和管接头均为教学布置，未采用车队实测供油数据。
+
+## 发车阵列
+
+`assets/field.glb` 从上文列出的 11 台展厅模型派生，沿用各自署名及许可。使用 `node tools/grid.mjs` 进行网格简化、纹理缩小、网格压缩和合并，供远景赛车使用。
+
+## 高挡稳态声
+
+`assets/steady.wav` 由 `tools/steady-load.py` 从本项目 drive.wav 中的 400130 录音片段提取频谱并重建恒定负荷声，沿用原有署名和许可。声调由模拟转速驱动，不是 2026 车队现场采录。
