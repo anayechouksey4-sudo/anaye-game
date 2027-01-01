@@ -1,4 +1,4 @@
-Anaye F1 is a renamed copy of PitLens (https://github.com/stevefcmsky-commits/PitLens).
+Anaye Racing Lab is a renamed copy of PitLens (https://github.com/stevefcmsky-commits/PitLens).
 Original license and credits follow. Keep this file when you share the site.
 
 MIT License
